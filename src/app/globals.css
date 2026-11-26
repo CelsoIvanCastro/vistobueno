@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* Fuentes alojadas en el propio origen (public/fonts, licencia OFL; ver public/fonts/README.md). Sin hosts de terceros. */
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2-variations"); }
+
+@theme {
+  /* Tinta, blanco cálido y lima. Los pares de contraste se miden en tests/contrast.test.ts leyendo estos mismos tokens. */
+  --color-ink: #111316;
+  --color-ink-2: #1a1d22;
+  --color-ink-3: #262a31;
+  --color-line-dark: #343842;
+  --color-paper: #f6f4ef;
+  --color-paper-deep: #ebe8df;
+  --color-card: #fdfcf9;
+  --color-muted: #50545c;
+  --color-muted-dark: #a9adb6;
+  --color-line: #dad6ca;
+  --color-edge: #7d8089;
+  --color-lime: #d9ff66;
+  --color-lime-deep: #c5f23c;
+  --color-lime-soft: #eefcc4;
+  --color-ok: #17623a;
+  --color-ok-bg: #e1f1e6;
+  --color-warn: #7a4b00;
+  --color-warn-bg: #fff1cf;
+  --color-danger: #a1241a;
+  --color-danger-bg: #fdeceb;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Bricolage Grotesque", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  /* Radios: controles 10, tarjetas 16, paneles 24. Sombras: una de contacto, una de elevación. */
+  --radius-ctl: .625rem;
+  --radius-card: 1rem;
+  --radius-panel: 1.5rem;
+  --shadow-soft: 0 1px 2px rgb(17 19 22 / .06), 0 8px 20px -10px rgb(17 19 22 / .18);
+  --shadow-lift: 0 1px 2px rgb(17 19 22 / .1), 0 28px 60px -22px rgb(0 0 0 / .55);
+  /* Movimiento: respuesta ~140 ms, paneles ~300 ms, escenas ~560 ms. */
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+  --dur-press: 140ms;
+  --dur-panel: 300ms;
+  --dur-scene: 560ms;
+}
+
+html { background: var(--color-paper); color: var(--color-ink); accent-color: var(--color-ink); scrollbar-color: #a3a6ad var(--color-paper); scroll-padding-top: 4.5rem; }
+body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; font-feature-settings: "kern", "liga"; }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.025em; line-height: 1.1; font-weight: 650; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+/* Detalles del navegador que también llevan el diseño. */
+::selection { background: var(--color-lime); color: var(--color-ink); }
+input, textarea, select { caret-color: var(--color-ink); }
+::placeholder { color: #666a73; }
+table { font-variant-numeric: tabular-nums; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Foco siempre visible: tinta sobre claro, lima sobre oscuro. */
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; border-radius: 4px; }
+.on-dark :focus-visible { outline-color: var(--color-lime); }
+
+/* Escala editorial (landing y presencia); el panel usa la escala de Tailwind. Máx. 6rem, tracking ≥ -0.04em. */
+.display { font-size: clamp(2.5rem, 1.15rem + 5.2vw, 5.25rem); line-height: .98; letter-spacing: -0.04em; font-weight: 700; }
+.title-xl { font-size: clamp(2rem, 1.1rem + 3vw, 3.5rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 680; }
+.lede { font-size: clamp(1.1rem, .95rem + .55vw, 1.3rem); line-height: 1.55; color: var(--color-muted); max-width: 38rem; }
+.on-dark .lede, .on-dark .muted { color: var(--color-muted-dark); }
+.on-dark .text-muted { color: var(--color-muted-dark); }
+.on-dark .scene-window .text-muted { color: var(--color-muted); }
+.measure { max-width: 66ch; }
+/* Retícula fina del hero y del cierre (líneas de 1 px, desvanecidas hacia abajo). */
+.grid-lines { background-image: linear-gradient(to right, rgb(246 244 239 / .07) 1px, transparent 1px); background-size: calc(100% / 6) 100%; mask-image: linear-gradient(to bottom, #000 35%, transparent); -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent); }
+
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .55rem 1.15rem; border-radius: var(--radius-ctl); font-weight: 650; font-size: .98rem; line-height: 1.2; border: 1.5px solid transparent; cursor: pointer; text-decoration: none; transition: background-color var(--dur-press) var(--ease-out), border-color var(--dur-press) var(--ease-out), color var(--dur-press) var(--ease-out), transform var(--dur-press) var(--ease-out); }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--color-lime); color: var(--color-ink); border-color: var(--color-ink); }
+  .on-dark .btn-primary { border-color: var(--color-lime); }
+  .btn-secondary { background: transparent; color: var(--color-ink); border-color: var(--color-ink); }
+  .on-dark .btn-secondary { color: var(--color-paper); border-color: rgb(246 244 239 / .45); }
+  .btn-ink { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+  .btn-danger { background: var(--color-danger); color: #fff; }
+  .btn-quiet { background: transparent; color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; min-height: 2.5rem; padding-inline: .5rem; }
+  .on-dark .btn-quiet { color: var(--color-paper); }
+  .btn-lg { min-height: 3.25rem; padding-inline: 1.6rem; font-size: 1.05rem; }
+  .btn[disabled], .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover { background: var(--color-lime-deep); }
+    .btn-secondary:hover { background: var(--color-paper-deep); }
+    .on-dark .btn-secondary:hover { background: rgb(246 244 239 / .1); border-color: var(--color-paper); }
+    .btn-ink:hover { background: var(--color-ink-3); }
+    .btn-danger:hover { background: #82190f; }
+    .btn-quiet:hover { background: var(--color-lime); color: var(--color-ink); }
+  }
+  .field { width: 100%; min-height: 2.75rem; border-radius: var(--radius-ctl); border: 1.5px solid var(--color-edge); background: var(--color-card); padding: .55rem .8rem; font-size: 1rem; color: var(--color-ink); transition: border-color var(--dur-press) var(--ease-out), box-shadow var(--dur-press) var(--ease-out); }
+  .field:hover { border-color: var(--color-ink); }
+  .field:focus-visible { outline-offset: 1px; border-color: var(--color-ink); box-shadow: 0 0 0 4px var(--color-lime); }
+  .field::file-selector-button { margin-right: .8rem; border: 1.5px solid var(--color-ink); border-radius: .5rem; background: var(--color-paper); color: var(--color-ink); font: inherit; font-weight: 600; font-size: .9rem; padding: .25rem .7rem; cursor: pointer; }
+  textarea.field { min-height: 7rem; resize: vertical; }
+  .label { display: block; font-weight: 650; font-size: .93rem; margin-bottom: .3rem; }
+  .hint { color: var(--color-muted); font-size: .86rem; margin-top: .3rem; }
+  .card { background: var(--color-card); border: 1px solid var(--color-line); border-radius: var(--radius-card); padding: 1.25rem; box-shadow: var(--shadow-soft); }
+  .link { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; border-radius: 2px; transition: background-color var(--dur-press) var(--ease-out); }
+  .on-dark .link { color: var(--color-paper); }
+  @media (hover: hover) and (pointer: fine) { .link:hover { background: var(--color-lime); color: var(--color-ink); text-decoration-thickness: 2px; } }
+  .badge { display: inline-flex; align-items: center; gap: .4rem; border-radius: 999px; padding: .15rem .7rem; font-size: .82rem; font-weight: 650; border: 1px solid; white-space: nowrap; }
+}
+
+.legal h2 { margin-top: 2rem; margin-bottom: .5rem; font-size: 1.25rem; }
+.legal p, .legal li { margin-top: .5rem; }
+.legal ul { list-style: disc; padding-left: 1.25rem; }
+.legal table { width: 100%; border-collapse: collapse; margin-top: .75rem; font-size: .92rem; }
+.legal th, .legal td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-line); padding: .5rem .6rem .5rem 0; }
+
+/* ── Entradas discretas de bloques (RevealRoot): visibles por defecto; solo se «arman» los que están bajo el pliegue ── */
+.reveal-armed { opacity: 0; transform: translateY(14px); }
+.reveal-armed.reveal-in { opacity: 1; transform: none; transition: opacity var(--dur-panel) var(--ease-out), transform var(--dur-panel) var(--ease-out); transition-delay: var(--rd, 0ms); }
+
+/* ── Marca de verificación del titular: se dibuja una vez (visible si falla CSS o JS) ── */
+@keyframes tick-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.tick path { stroke-dasharray: 1; }
+.tick-live path { animation: tick-draw 620ms var(--ease-out) 600ms both; }
+
+/* ── Escena de demostración del hero (ver components/review-scene.tsx). Todo ocupa su espacio desde el inicio:
+      las capas solo cambian opacidad/transform/filtro, así que no hay saltos de diseño. ── */
+.scene-window { background: var(--color-paper); color: var(--color-ink); border-radius: var(--radius-panel); box-shadow: var(--shadow-lift); overflow: hidden; }
+.scene-stack { display: grid; }
+.scene-stack > * { grid-area: 1 / 1; }
+.layer { opacity: 0; visibility: hidden; transform: translateY(8px); filter: blur(2px); transition: opacity var(--dur-scene) var(--ease-out), transform var(--dur-scene) var(--ease-out), filter var(--dur-scene) var(--ease-out), visibility 0s linear var(--dur-scene); }
+.layer[data-on="true"] { opacity: 1; visibility: visible; transform: none; filter: none; transition-delay: 0s; }
+.layer-pop { opacity: 0; transform: scale(.94); transition: opacity var(--dur-panel) var(--ease-out), transform var(--dur-panel) var(--ease-out); }
+.layer-pop[data-on="true"] { opacity: 1; transform: none; }
+.vchip { transition: background-color var(--dur-panel) var(--ease-out), border-color var(--dur-panel) var(--ease-out), opacity var(--dur-panel) var(--ease-out); }
+.vchip[data-hidden="true"] { opacity: 0; }
+.step-fill { transform-origin: left; transform: scaleX(0); }
+.step-fill[data-running="true"] { animation: step-fill linear forwards; }
+.step-fill[data-done="true"] { transform: scaleX(1); }
+@keyframes step-fill { to { transform: scaleX(1); } }
+@keyframes pin-in { from { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } to { transform: scale(1); opacity: 1; } }
+.pin { opacity: 0; }
+.pin[data-on="true"] { animation: pin-in 420ms var(--ease-out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 1ms !important; transition-delay: 0s !important; animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  .reveal-armed { opacity: 1; transform: none; }
+  .layer { filter: none; transform: none; }
+}
+
+@media print { .reveal-armed { opacity: 1; transform: none; } }

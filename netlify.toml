@@ -1,0 +1,9 @@
+# Despliegue Next.js dinámico mediante el adaptador automático de Netlify.
+# Secretos y APP_URL se configuran en el panel; no se guardan en este archivo.
+[build]
+  command = "npm run build"
+  publish = ".next-build.nosync"
+
+[build.environment]
+  NODE_VERSION = "24"
+  NEXT_DIST_DIR = ".next-build.nosync"

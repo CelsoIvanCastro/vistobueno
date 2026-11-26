@@ -1,0 +1,22 @@
+node_modules
+.next
+.data.nosync
+.next.nosync
+.next-build.nosync
+.env
+.env.*
+!.env.example
+*.log
+next-env.d.ts
+tsconfig.tsbuildinfo
+coverage
+
+# salida de playwright-cli (capturas y registros temporales)
+.playwright-cli/
+
+# CLI de Supabase (enlace local al proyecto)
+supabase/
+.vercel
+.netlify/
+.env*
+deno.lock
